@@ -14,6 +14,7 @@ library(DT)
 source("R_codes/chart9_scatter.R")
 source("R_codes/chart18_bubble.R")
 source("R_codes/chart5_circular_area.R")
+source("R_codes/chart5_interactive.R")
 source("R_codes/mapping_data.R")
 
 # Transform sf object to WGS84 (EPSG:4326) for Leaflet compatibility
@@ -223,14 +224,7 @@ ui <- page_navbar(
       ),
       nav_panel(
         title = "Chart 5",
-        div(
-          style = "max-width: 900px; margin: 0 auto;",
-          plotOutput(
-            "chart5_output",
-            width = "100%",
-            height = "670px"
-          )
-        )
+        chart5_ui
       )
     ),
     br(),
@@ -556,10 +550,8 @@ server <- function(input, output, session) {
       )
   })
   
-  # Chart 5
-  output$chart5_output <- renderPlot({
-    circular_area_chart
-  }, res = 96)
+  # Chart 5 - Interactive Circular Chart
+  moduleServer("chart5", chart5_server)
   
   # Time-Series Chart (Open Date from AFDC CSV)
   output$timeseries_output <- renderPlotly({
